@@ -99,7 +99,7 @@ function toonFitnessVandaag() {
   const gedaan = [...(gym[vandaag] ?? [])];
   if (runs.some(r => r.datum === vandaag)) gedaan.push("Lopen");
   const kaart = maakKaart("🏋️ Fitness vandaag");
-  const tekst = gedaan.length ? `✓ ${gedaan.join(", ")}` : "Nog niets gedaan";
+  const tekst = gedaan.length ? gedaan.join(", ") : "Nog niets gedaan";
   kaart.insertAdjacentHTML("beforeend", `<div class="${gedaan.length ? "waarde" : "leeg"}">${tekst}</div>`);
   vak.appendChild(kaart);
 }

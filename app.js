@@ -56,7 +56,8 @@ function maakInvoer(ouder, tekst, object, sleutel, type) {
 function maakKaart(titel) {
   const kaart = document.createElement("div");
   kaart.classList.add("kaart");
-  kaart.innerHTML = `<div class="label">${titel}</div>`;
+  const zonderEmoji = titel.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, "");
+  kaart.innerHTML = `<div class="label">${zonderEmoji}</div>`;
   return kaart;
 }
 
@@ -378,7 +379,7 @@ const uur = new Date().getHours();
 let groet = "Goedenavond";
 if (uur < 12) groet = "Goedemorgen";
 else if (uur < 18) groet = "Goedemiddag";
-document.getElementById("groet").innerText = `${groet} 👋`;
+document.getElementById("groet").innerText = `${groet} Ruben`;
 controleerDag();
 openTab("home");
 
@@ -387,3 +388,10 @@ document.addEventListener("visibilitychange", () => {
   controleerDag();
   toonAlles();
 });
+
+// Haal alle emoji's van de pagina, vinkjes blijven staan
+const tekstWandelaar = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (tekstWandelaar.nextNode()) {
+  const stuk = tekstWandelaar.currentNode;
+  stuk.nodeValue = stuk.nodeValue.replace(/\p{Extended_Pictographic}\uFE0F?[ \t]*/gu, "");
+}

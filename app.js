@@ -180,6 +180,7 @@ function toonStats() {
   toonWeek("✅ Taken klaar", datum => datum === vandaag
     ? taken.filter(t => t.klaar).length : historiek[datum]?.klaar ?? 0, "#22c55e");
   toonLoopStats();
+  toonStreak();
 }
 
 function toonLoopStats() {
@@ -428,3 +429,37 @@ function toonMaand() {
     `<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin-top:12px; text-align:center; font-size:0.8rem">${vakjes}</div>`);
   document.getElementById("grafieken").appendChild(kaart);
 }
+
+function dagGehaald(datum) {
+  const vandaag = datum === datumTekst(new Date());
+  const waarden = vandaag ? kaarten.map(k => k.waarde) : historiek[datum]?.waarden;
+  const klaar = vandaag ? taken.filter(t => t.klaar).length : historiek[datum]?.klaar;
+  return Boolean(waarden)
+    && kaarten.every((k, i) => waarden[i] > k.doel * 0.7)
+    && (taken.length === 0 || klaar > taken.length * 0.7);
+}
+
+function toonStreak() {
+  const d = new Date();
+  if (!dagGehaald(datumTekst(d))) d.setDate(d.getDate() - 1); // vandaag is nog bezig
+  let huidig = 0;
+  while (dagGehaald(datumTekst(d))) {
+    huidig++;
+    d.setDate(d.getDate() - 1);
+  }
+
+  let record = huidig, reeks = 0, vorige = "";
+  [...Object.keys(historiek), datumTekst(new Date())].sort().filter(dagGehaald).forEach(datum => {
+    const gisteren = new Date(`${datum}T12:00`);
+    gisteren.setDate(gisteren.getDate() - 1);
+    reeks = datumTekst(gisteren) === vorige ? reeks + 1 : 1;
+    vorige = datum;
+    record = Math.max(record, reeks);
+  });
+
+  const kaart = maakKaart("Streak");
+  kaart.insertAdjacentHTML("beforeend",
+    `<div class="waarde">${huidig} ${huidig === 1 ? "dag" : "dagen"}</div>`);
+  document.getElementById("grafieken").appendChild(kaart);
+}
+

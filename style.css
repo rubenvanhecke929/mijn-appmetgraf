@@ -26,9 +26,9 @@ h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
 #kaarten .kaart:nth-child(2) { background: linear-gradient(145deg, #453222, var(--vlak)); }
 #kaarten .kaart:nth-child(3) { background: linear-gradient(145deg, #42233b, var(--vlak)); }
 #kaarten .kaart:nth-child(4) { background: linear-gradient(145deg, #33285a, var(--vlak)); }
-#fitnessHome .kaart { border-left: 4px solid #f5ad66; }
-#laatsteLoop .kaart { border-left: 4px solid #6bc9a3; }
-#stappenHome .kaart { border-left: 4px solid var(--accent); }
+#fitnessHome .kaart { border-left: 4px solid #7d6be0; }
+#laatsteLoop .kaart { border-left: 4px solid #7d6be0; }
+#stappenHome .kaart { border-left: 4px solid #7d6be0; }
 
 .label { color: var(--zacht); font-size: 0.9rem; font-weight: 600; }
 .waarde { margin-top: 0.5rem; font-size: clamp(1.25rem, 5vw, 1.7rem); font-weight: 700; }

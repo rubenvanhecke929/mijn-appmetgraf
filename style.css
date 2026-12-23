@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 :root { color-scheme: dark; --vlak: #1c1e27; --rand: #2c2f3c; --zacht: #9ca0b3; --accent: #8b9cf9; }
 * { box-sizing: border-box; }
 body {
@@ -95,3 +95,11 @@ html { background: #000; }
 :root { --vlak: #121212; --rand: #242424; }
 input, select { background: #0a0a0a; }
 nav { background: rgb(18 18 18 / 0.85); }
+
+
+body, button, input, select {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+}
+h1 { font-size: 1.8rem; font-weight: 600; }
+.waarde { font-size: 1.3rem; font-weight: 600; }
+.leeg { margin-top: 0.4rem; font-size: 0.9rem; font-weight: 400; color: #6b6f7e; }

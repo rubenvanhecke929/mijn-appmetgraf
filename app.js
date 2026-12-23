@@ -88,7 +88,7 @@ function toonLaatsteLoop() {
   const tekst = run
     ? `${run.km} km in ${run.tijd}<div class="label">${run.datum}: ${tempo(run)} /km, ${snelheid(run.km, seconden(run.tijd))}</div>`
     : "Nog niet gelopen";
-  kaart.insertAdjacentHTML("beforeend", `<div class="waarde">${tekst}</div>`);
+  kaart.insertAdjacentHTML("beforeend", `<div class="${run ? "waarde" : "leeg"}">${tekst}</div>`);
   vak.appendChild(kaart);
 }
 
@@ -100,7 +100,7 @@ function toonFitnessVandaag() {
   if (runs.some(r => r.datum === vandaag)) gedaan.push("Lopen");
   const kaart = maakKaart("🏋️ Fitness vandaag");
   const tekst = gedaan.length ? `✓ ${gedaan.join(", ")}` : "Nog niets gedaan";
-  kaart.insertAdjacentHTML("beforeend", `<div class="waarde">${tekst}</div>`);
+  kaart.insertAdjacentHTML("beforeend", `<div class="${gedaan.length ? "waarde" : "leeg"}">${tekst}</div>`);
   vak.appendChild(kaart);
 }
 
@@ -164,6 +164,7 @@ function toonInvoer() {
 
 function toonStats() {
   document.getElementById("grafieken").innerHTML = "";
+  toonMaand();
   const vandaag = datumTekst(new Date());
   // waarde van een kaart (studie, calorieën, eiwitten, slaap) op een dag
   const kaartOp = i => datum => datum === vandaag ? kaarten[i].waarde : historiek[datum]?.waarden[i] ?? 0;
@@ -394,4 +395,36 @@ const tekstWandelaar = document.createTreeWalker(document.body, NodeFilter.SHOW_
 while (tekstWandelaar.nextNode()) {
   const stuk = tekstWandelaar.currentNode;
   stuk.nodeValue = stuk.nodeValue.replace(/\p{Extended_Pictographic}\uFE0F?[ \t]*/gu, "");
+}
+
+function toonMaand() {
+  const nu = new Date();
+  const jaar = nu.getFullYear();
+  const maand = nu.getMonth();
+  const aantalDagen = new Date(jaar, maand + 1, 0).getDate();
+  const leeg = (new Date(jaar, maand, 1).getDay() + 6) % 7; // week start op maandag
+  const vandaag = datumTekst(nu);
+
+  let vakjes = ["ma", "di", "wo", "do", "vr", "za", "zo"]
+    .map(d => `<span style="color:#9ca0b3">${d}</span>`).join("");
+  vakjes += "<span></span>".repeat(leeg);
+
+  for (let dagNr = 1; dagNr <= aantalDagen; dagNr++) {
+    const datum = datumTekst(new Date(jaar, maand, dagNr));
+    const waarden = datum === vandaag ? kaarten.map(k => k.waarde) : historiek[datum]?.waarden;
+    const klaar = datum === vandaag ? taken.filter(t => t.klaar).length : historiek[datum]?.klaar;
+
+    const gehaald = waarden
+      && kaarten.every((k, i) => waarden[i] > k.doel * 0.7)
+      && (taken.length === 0 || klaar > taken.length * 0.7);
+
+    vakjes += `<div style="padding:6px 0; border-radius:10px; background:${gehaald ? "#14532d" : "#1a1a1a"}; ${datum === vandaag ? "outline:1px solid #8b9cf9" : ""}">
+      ${dagNr}<div style="height:1.2em; color:#22c55e">${gehaald ? "✓" : ""}</div>
+    </div>`;
+  }
+
+  const kaart = maakKaart(nu.toLocaleDateString("nl-BE", { month: "long", year: "numeric" }));
+  kaart.insertAdjacentHTML("beforeend",
+    `<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin-top:12px; text-align:center; font-size:0.8rem">${vakjes}</div>`);
+  document.getElementById("grafieken").appendChild(kaart);
 }

@@ -187,7 +187,7 @@ function toonLoopStats() {
   const sec = runs.reduce((som, r) => som + seconden(r.tijd), 0);
   const kaart = maakKaart("🏃 Lopen");
   if (runs.length === 0) {
-    kaart.insertAdjacentHTML("beforeend", "<p>Nog geen loopjes ingevuld.</p>");
+    kaart.insertAdjacentHTML("beforeend", "<p>Nog geen runs ingevuld.</p>");
   } else {
     kaart.insertAdjacentHTML("beforeend",
       `<p>${runs.length} keer, ${km.toFixed(1)} km, ${Math.round(sec / 60)} minuten, gemiddeld ${snelheid(km, sec)}</p>`);

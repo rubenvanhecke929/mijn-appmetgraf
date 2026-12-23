@@ -79,3 +79,12 @@ svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width:
 .staafvak { display: flex; align-items: flex-end; height: 110px; margin: 0.3rem 0; background: rgb(255 255 255 / 0.05); border-radius: 8px; overflow: hidden; }
 .staafvak div { width: 100%; border-radius: 8px 8px 0 0; }
 @media (min-width: 800px) { #grafieken { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.75rem; } }
+
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  max-width: 100%;
+  min-height: 3rem;
+}
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }

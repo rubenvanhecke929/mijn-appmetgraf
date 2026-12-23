@@ -60,13 +60,21 @@ function maakKaart(titel) {
   return kaart;
 }
 
+function statusKleur(procent) {
+  if (procent >= 100) return "#22c55e"; // groen: doel gehaald
+  if (procent >= 70) return "#facc15";  // geel: bijna
+  if (procent >= 40) return "#fb923c";  // oranje: halverwege
+  return "#ef4444";                     // rood: te weinig
+}
+
 function toonKaarten() {
   const raster = document.getElementById("kaarten");
   raster.innerHTML = "";
   kaarten.forEach(k => {
+    const procent = k.waarde / k.doel * 100 || 0;
     const kaart = maakKaart(k.label);
     kaart.insertAdjacentHTML("beforeend",
-      `<div class="waarde">${k.waarde} / ${k.doel}</div>` + balk(k.waarde / k.doel * 100, k.kleur));
+      `<div class="waarde">${k.waarde} / ${k.doel}</div>` + balk(Math.max(procent, 5), statusKleur(procent)));
     raster.appendChild(kaart);
   });
 }
@@ -201,7 +209,17 @@ function toonWeek(titel, waardeVan, kleur, tekstVan) {
     d.setDate(d.getDate() - terug);
     return d;
   });
-  const hoogste = Math.max(...dagen.map(d => waardeVan(datumTekst(d))), 1);
+  const schalen = {
+  "😴 Slaap (u)": kaarten[3].doel,
+  "🏃 Lopen (km)": 10,
+  "🏋️ Fitness": 3,
+  "👣 Stappen": 10000,
+  "📚 Studeren (u)": kaarten[0].doel,
+  "🍽️ Calorieën": kaarten[1].doel,
+  "💪 Eiwitten (g)": kaarten[2].doel,
+  "✅ Taken klaar": taken.length
+};
+const hoogste = Math.max(...dagen.map(d => waardeVan(datumTekst(d))), schalen[titel] || 1);
 
   const punten = dagen.map((d, i) => {
     const datum = datumTekst(d);

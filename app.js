@@ -71,11 +71,30 @@ function statusKleur(procent) {
 function toonKaarten() {
   const raster = document.getElementById("kaarten");
   raster.innerHTML = "";
+
   kaarten.forEach(k => {
     const procent = k.waarde / k.doel * 100 || 0;
     const kaart = maakKaart(k.label);
+
+    const isCalorieen = k.label.includes("Calorieën");
+
+    let kleur = statusKleur(procent);
+    let breedte = Math.max(procent, 5);
+
+    if (isCalorieen) {
+      kleur = k.waarde <= k.doel ? "#22c55e"
+        : k.waarde <= k.doel + 300 ? "#fb923c"
+        : "#ef4444";
+
+      // Balk blijft altijd volledig zichtbaar
+      breedte = Math.max(5, Math.min(100, procent));
+    }
+
     kaart.insertAdjacentHTML("beforeend",
-      `<div class="waarde">${k.waarde} / ${k.doel}</div>` + balk(Math.max(procent, 5), statusKleur(procent)));
+      `<div class="waarde">${k.waarde} / ${k.doel}</div>` +
+      balk(breedte, kleur)
+    );
+
     raster.appendChild(kaart);
   });
 }
